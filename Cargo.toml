@@ -1,0 +1,26 @@
+[package]
+name = "india-toolkit"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.70"
+description = "GSTIN validation, CGST/SGST/IGST split, rupee format, amounts in words and financial years for India"
+license = "MIT"
+authors = ["WebMonks Technologies <info@webmonks.in>"]
+repository = "https://github.com/webmonks-technologies/india-toolkit-rust"
+homepage = "https://webmonks.in"
+readme = "README.md"
+keywords = ["india", "gst", "gstin", "invoice", "rupee"]
+categories = ["finance", "localization"]
+exclude = ["/.github", "/docs"]
+
+[lib]
+name = "india_toolkit"
+
+[dependencies]
+jiff = { version = "0.2", optional = true }
+
+[package.metadata.docs.rs]
+all-features = true
+
+[lints.rust]
+unsafe_code = "forbid"

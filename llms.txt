@@ -1,0 +1,29 @@
+# India Toolkit for Rust
+
+> GSTIN checks, GST split, rupee format and words, and financial years. Rust crate `india-toolkit`, MIT, by WebMonks Technologies (https://webmonks.in).
+
+Library name `india_toolkit`. Rust 1.70 or newer. No dependencies unless the feature `jiff` is on. Plain value types, nothing to configure.
+
+## API
+
+- `Gstin`: `text.parse::<Gstin>()` trims, upper-cases, and checks the layout, the state code and the check character. Then `.state()`, `.pan()`, `.as_str()`.
+- `State`: `"24".parse::<State>()`, `.code()`, `.name()`, `State::all()`
+- `Paise(i64)`: an amount in paise. `Paise::from_rupees(100)`, `"1234.50".parse::<Paise>()`, `.grouped()` gives `12,34,567.50`, `.to_string()` gives `1234567.50`, `.words()` gives `One Lakh Rupees Only`
+- `Rate(u32)`: hundredths of a percent. `Rate::percent(18)`, `"0.25".parse::<Rate>()`
+- `Gst::split(taxable, rate, supplier_state, place_of_supply)`, with the fields `cgst`, `sgst`, `igst` and the method `.total()`
+- `FinancialYear(i16)`: the calendar year it starts in. `FinancialYear::containing(year, month)`, `"2025-26".parse()`, `.next()`, `.previous()`. With the feature `jiff`: `.first_day()`, `.last_day()` and `FinancialYear::from(date)`
+- `Error`: `InvalidGstin`, `InvalidState`, `InvalidAmount`, `InvalidRate`, `InvalidFinancialYear`
+
+## Rules to follow
+
+- Keep money in `Paise`. Never convert it through `f64`.
+- Parsing an amount refuses commas and currency signs. Remove them first.
+- Use the date in India for a financial year, not the date in UTC.
+- A valid GSTIN is one that is written correctly. Only the GST portal knows whether it is registered and active.
+
+## Links
+
+- [README](https://github.com/webmonks-technologies/india-toolkit-rust/blob/main/README.md): install, settings and examples
+- [Changelog](https://github.com/webmonks-technologies/india-toolkit-rust/blob/main/CHANGELOG.md)
+- [PHP version](https://github.com/webmonks-technologies/india-toolkit)
+- [Go version](https://github.com/webmonks-technologies/india-toolkit-go)
