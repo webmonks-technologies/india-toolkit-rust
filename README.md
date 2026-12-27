@@ -117,4 +117,4 @@ MIT. See [LICENSE.md](https://github.com/webmonks-technologies/india-toolkit-rus
 
 [WebMonks Technologies](https://webmonks.in) has built web apps, mobile apps and SaaS products since 2015, from Ahmedabad, India. Need help with a Laravel or Rust project? [Get in touch](https://webmonks.in) or email [info@webmonks.in](mailto:info@webmonks.in).
 
-This package also exists for [PHP](https://github.com/webmonks-technologies/india-toolkit) and [Go](https://github.com/webmonks-technologies/india-toolkit-go).
+Our other Rust packages: [Document Numbers for Laravel Rust](https://github.com/webmonks-technologies/laravel-document-numbers-rust), [Exception Email for Laravel Rust](https://github.com/webmonks-technologies/laravel-exception-email-rust), [Encrypted API Logs for Laravel Rust](https://github.com/webmonks-technologies/laravel-encrypted-api-logs-rust). This package also exists for [PHP](https://github.com/webmonks-technologies/india-toolkit) and [Go](https://github.com/webmonks-technologies/india-toolkit-go).
